@@ -13,6 +13,23 @@ st.set_page_config(
     layout="wide"
 )
 
+st.write("OpenCV Version:", cv2.__version__)
+st.write("OpenCV Location:", cv2.__file__)
+if not hasattr(cv2, "CascadeClassifier"):
+    st.error("Incorrect OpenCV installation detected.")
+    st.stop()
+
+st.success("OpenCV loaded successfully!")
+cascade_path = (
+    Path(cv2.data.haarcascades)
+    / "haarcascade_frontalface_default.xml"
+)
+
+face_cascade = cv2.CascadeClassifier(str(cascade_path))
+
+if face_cascade.empty():
+    st.error("Face detection model could not load.")
+    st.stop()
 # ---------------- HEADER ----------------
 
 st.title("👤 AI Face Detection System")
